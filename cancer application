@@ -1,0 +1,50 @@
+import React from "react";
+import { useParams } from "react-router-dom";
+import styled from "styled-components";
+
+const DetailContainer = styled.div`
+  padding: 20px;
+`;
+
+const CancerTypeDetail = () => {
+  const { type } = useParams();
+
+  // Dummy data for cancer type details
+  const cancerDetails = {
+    "breast-cancer": {
+      name: "Breast Cancer",
+      content: "Breast cancer is a type of cancer that forms in the cells of the breasts...",
+    },
+    "lung-cancer": {
+      name: "Lung Cancer",
+      content: "Lung cancer is a type of cancer that starts in the lungs...",
+
+
+    },
+    "colorectal-cancer": {
+      name: "Colorectal Cancer",
+      content: "Colorectal cancer affects the colon and rectum...",
+    },
+    "prostate-cancer": {
+      name: "Prostate Cancer",
+      content: "Prostate cancer is a type of cancer that occurs in the prostate gland...",
+    },
+  };
+
+  const cancerType = cancerDetails[type];
+
+  return (
+    <DetailContainer>
+      {cancerType ? (
+        <>
+          <h1>{cancerType.name}</h1>
+          <p>{cancerType.content}</p>
+        </>
+      ) : (
+        <p>Sorry, information for this cancer type is not available.</p>
+      )}
+    </DetailContainer>
+  );
+};
+
+export default CancerTypeDetail;
